@@ -49,6 +49,7 @@
     }
     </script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <style>
 :root{--turquoise:#22d3ee;--green:#22c55e;--yellow:#facc15;--red:#ef4444;}
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -244,6 +245,7 @@ const T={
     disclaimer:"⚠ הכלי להכוונה בלבד ואינו מחליף ייעוץ וטרינרי מקצועי.",
     notSelected:"לא צוין",selectFirst:"⚠ בחר לפחות סימפטום אחד",
     serverError:"❌ השרת לא זמין כרגע. נסה שוב בעוד מספר שניות.",
+    wakingMsg:"⏳ מעירים את הווטרינר הדיגיטלי... בפעם הראשונה זה יכול לקחת עד דקה 😺",
     urgency:{1:"✅ לא דחוף — מעקב ביתי מספיק",2:"⚠️ מומלץ לפנות לווטרינר תוך יום-יומיים",3:"🚨 פנה לווטרינר היום!",4:"🆘 חירום — פנה לווטרינר מיד!"},
     dir:"rtl",
     promptIntro:"אתה וטרינר מומחה לחתולים בלבד. ענה תמיד בעברית בלבד.",
@@ -264,6 +266,7 @@ const T={
     disclaimer:"⚠ For guidance only — not a substitute for professional veterinary advice.",
     notSelected:"Not specified",selectFirst:"⚠ Please select at least one symptom",
     serverError:"❌ Server unavailable. Please try again in a few seconds.",
+    wakingMsg:"⏳ Waking up the digital vet... the first time can take up to a minute 😺",
     urgency:{1:"✅ Not urgent — home monitoring sufficient",2:"⚠️ Recommend vet visit within 1-2 days",3:"🚨 See a vet today!",4:"🆘 Emergency — see a vet immediately!"},
     dir:"ltr",
     promptIntro:"You are a veterinary AI specialized ONLY in cats. Always respond in English.",
@@ -349,6 +352,10 @@ function toggleFQ(el){
   document.querySelectorAll(`.fq-btn[data-group="${el.dataset.group}"]`).forEach(b=>b.classList.remove('selected'));
   el.classList.add('selected');
 }
+function getFQIndex(key){
+  const el=document.querySelector(`.fq-btn[data-group="${key}"].selected`);
+  return el?T[lang][key].indexOf(el.textContent):-1;
+}
 function getFQ(key){
   const el=document.querySelector(`.fq-btn[data-group="${key}"].selected`);
   return el?el.textContent:T[lang].notSelected;
@@ -374,6 +381,10 @@ const images=[
   "https://images.unsplash.com/photo-1478098711619-5ab0b478d6e6?q=80&w=1920",
   "https://images.unsplash.com/photo-1513245543132-31f507417b26?q=80&w=1920",
 ];
+// במובייל טוענים רקעים קטנים יותר — חוסך חבילת גלישה
+if(window.matchMedia&&window.matchMedia('(max-width:768px)').matches){
+  images.forEach((u,i)=>{images[i]=u.replace('w=1920','w=1080');});
+}
 let bgIdx=Math.floor(Math.random()*images.length),activeLayer=1;
 const bg1=document.getElementById('bg1'),bg2=document.getElementById('bg2');
 bg1.style.backgroundImage=`url(${images[bgIdx]})`;bg1.style.opacity=1;
@@ -386,7 +397,7 @@ setInterval(nextBg,10000);
 
 /* WAKE */
 window.addEventListener('DOMContentLoaded',()=>{
-  fetch("https://catmind-ai-server.onrender.com/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:"ping"})}).catch(()=>{});
+  fetch("https://catmind-ai-server.onrender.com/",{mode:"no-cors",cache:"no-store"}).catch(()=>{}); // מעיר את השרת ב-Render
   buildSymptoms();buildFQ('rowAge','age');buildFQ('rowLife','life');buildFQ('rowDuration','duration');
   applyPreselect();
   try{
@@ -429,21 +440,31 @@ async function executeAnalysis(){
   // אם יש סימפטום קריטי — הצג חירום מיד, לפני התשובה
   if(hasCritical) setUrgency(4);
 
-  const prompt=`${t.promptIntro}\n\nסימפטומים: ${[...selected].join(', ')}\nגיל: ${getFQ('age')}\nסוג חיים: ${getFQ('life')}\nמשך: ${getFQ('duration')}\n\n${t.sections}`;
+  // שולחים לשרת רק את הבחירות (מספרים), השרת בונה את ה-prompt בעצמו
+  const payload={
+    lang,
+    symptoms:[...selected].map(x=>t.symptoms.indexOf(x)).filter(i=>i>=0),
+    age:getFQIndex('age'),life:getFQIndex('life'),duration:getFQIndex('duration')
+  };
+  const showMsg=(text)=>{resultEl.classList.remove('cursor');const m=document.createElement('div');m.textContent=text;resultEl.innerHTML='';resultEl.appendChild(m);};
+  // אם אין תשובה תוך 5 שניות — כנראה השרת ישן, מציגים הודעת התעוררות
+  const wakeTimer=setTimeout(()=>{if(!resultEl.textContent)showMsg(t.wakingMsg);resultEl.classList.add('cursor');},5000);
+  const send=()=>fetch("https://catmind-ai-server.onrender.com/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout?AbortSignal.timeout(75000):undefined});
   try{
-    const res=await fetch("https://catmind-ai-server.onrender.com/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:prompt})});
+    let res;
+    try{res=await send();}
+    catch(e){if(e&&e.name==='TimeoutError')throw e;await new Promise(r=>setTimeout(r,3000));res=await send();} // ניסיון חוזר אחד בתקלת רשת
+    clearTimeout(wakeTimer);
     const data=await res.json().catch(()=>({}));
     if(!res.ok){
       // השרת החזיר שגיאה (עומס, חסימה וכו') — מציגים הודעה ולא "תוצאה" ריקה
-      resultEl.classList.remove('cursor');
       urgencyEl.style.display=hasCritical?'block':'none';
-      const msg=document.createElement('div');
-      msg.textContent=(lang==='he'&&data.error)?'❌ '+data.error:t.serverError;
-      resultEl.innerHTML='';resultEl.appendChild(msg);
+      showMsg(data.error?'❌ '+data.error:t.serverError);
       return;
     }
-    finalize(data.result||data.text||'', hasCritical);
-  }catch(e){resultEl.classList.remove('cursor');resultEl.innerHTML=t.serverError;}
+    resultEl.innerHTML='';
+    finalize(data.result||'', hasCritical);
+  }catch(e){clearTimeout(wakeTimer);showMsg(t.serverError);}
   finally{btn.disabled=false;document.getElementById('btnText').textContent=t.btnAnalyze;}
 }
 
@@ -464,7 +485,9 @@ function finalize(raw, hasCritical){
   }
 
   const clean=raw.replace(t.urgencyStrip,'').trim();
-  document.getElementById('resultContainer').innerHTML=marked.parse(clean);
+  const html=marked.parse(clean);
+  const box=document.getElementById('resultContainer');
+  if(window.DOMPurify){box.innerHTML=DOMPurify.sanitize(html);}else{box.textContent=clean;} // הגנה מקוד זדוני בתשובה
   // הצג כפתורי שיתוף
   document.getElementById('shareRow').style.display='flex';
 }
