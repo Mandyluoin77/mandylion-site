@@ -252,7 +252,7 @@ const T={
     sections:"## רמת דחיפות\n[רק מספר: 1=לא דחוף / 2=בינוני / 3=דחוף / 4=חירום]\n\n## גורמים אפשריים\nרשימה של הגורמים הסבירים ביותר, מהנפוץ לנדיר.\n\n## מה לעשות כעת\nצעדים מעשיים ברורים שהבעלים יכול לעשות.\n\n## סימנים מדאיגים\nאם תראה את אלה — פנה לווטרינר מיד.",
     phrases:["מיאו...","מה זה?","😼","מעניין...","👀","פוסס"],
     urgencyRgx:/##\s*רמת דחיפות\s*\n+([1-4])/,
-    urgencyStrip:/##\s*רמת דחיפות[\s\S]*?(?=##|$)/m,
+    urgencyStrip:/##\s*רמת דחיפות[\s\S]*?(?=##|$)/,
     criticalSymptoms:["פרכוסים","הרעלה אפשרית","אובדן הכרה","קושי בנשימה","בליעת חפץ זר","נשימה פה פתוח"],
   },
   en:{
@@ -273,7 +273,7 @@ const T={
     sections:"## Urgency Level\n[Number only: 1=Not urgent / 2=Moderate / 3=Urgent / 4=Emergency]\n\n## Possible Causes\nList the most likely causes, from common to rare.\n\n## What To Do Now\nClear practical steps the owner can take.\n\n## Warning Signs\nIf you see these — see a vet immediately.",
     phrases:["Meow...","What's that?","😼","Interesting...","👀","Purr..."],
     urgencyRgx:/##\s*Urgency Level\s*\n+([1-4])/,
-    urgencyStrip:/##\s*Urgency Level[\s\S]*?(?=##|$)/m,
+    urgencyStrip:/##\s*Urgency Level[\s\S]*?(?=##|$)/,
     criticalSymptoms:["Seizures","Possible poisoning","Loss of consciousness","Breathing difficulty","Swallowed foreign object","Open-mouth breathing"],
   }
 };
