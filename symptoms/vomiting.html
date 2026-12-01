@@ -77,7 +77,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "חתול מקיא — סיבות אפשריות ומתי לפנות לווטרינר", "acceptedAnswer": {"@type": "Answer", "text": "הקאה בודדת אצל חתול בריא, שאחריה הוא חוזר לאכול ולהתנהג כרגיל, היא לרוב אירוע חולף. מה שמדאיג הוא הקאות חוזרות, הקאות שנמשכות יותר מיממה, או הקאה שמלווה בסימנים נוספים כמו חוסר תיאבון או אדישות. חשוב גם להבחין בין הקאה לבין רגורגיטציה, שבה המזון יוצא כמעט מיד אחרי הבליעה ובצורתו המקורית — אלה מצבים שונים לגמרי מבחינה רפואית."}}, {"@type": "Question", "name": "מתי צריך לפנות לווטרינר?", "acceptedAnswer": {"@type": "Answer", "text": "החתול מקיא שוב ושוב במשך כמה שעות ולא מצליח להחזיק אפילו מים ההקאה מכילה דם, או נראית כמו שאריות קפה טחון הבטן נראית נפוחה או כואבת למגע יש חשד שהוא בלע חוט, גומייה או צמח בית ההקאות מלווות באדישות עמוקה, בחניכיים חיוורות או בקושי בנשימה"}}]}</script>
 </head>
 <body>
@@ -119,6 +124,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 </ul>
 <p data-he="חתול שמקיא פעם או פעמיים וממשיך לאכול, לשתות ולהתנהג כרגיל אפשר לרוב לעקוב אחריו יום־יומיים. חתול שמקיא שוב ושוב, מפסיק לאכול או נראה חלש — זקוק לבדיקה עוד היום." data-en="A cat that vomits once or twice and keeps eating, drinking, and behaving normally can usually be monitored for a day or two. A cat that keeps vomiting repeatedly, stops eating, or seems weak needs to be checked today.">חתול שמקיא פעם או פעמיים וממשיך לאכול, לשתות ולהתנהג כרגיל אפשר לרוב לעקוב אחריו יום־יומיים. חתול שמקיא שוב ושוב, מפסיק לאכול או נראה חלש — זקוק לבדיקה עוד היום.</p>
 <a class="cta" href="../index.html?symptom=vomiting"><span data-he="בדיקת התסמינים של החתול שלי" data-en="Check My Cat's Symptoms">בדיקת התסמינים של החתול שלי</span><small data-he="הכלי יסמן עבורכם את התסמין הקאות" data-en="The tool will preselect the vomiting symptom for you">הכלי יסמן עבורכם את התסמין הקאות</small></a>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -127,6 +136,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="חתול מקיא — סיבות אפשריות ומתי לפנות לווטרינר | CatMind AI";
 var TITLE_EN="Cat Vomiting — Possible Causes and When to See a Vet | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

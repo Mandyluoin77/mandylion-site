@@ -100,6 +100,11 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 .grimace{border:1px solid var(--line); border-radius:14px; background:rgba(8,52,63,.55); padding:18px 22px 6px; margin:14px 0 8px}
 .grimace h2{margin-top:0}
 .grimace li strong{color:var(--cyan-soft); font-weight:600}
+.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "איך יודעים אם לחתול כואב?", "acceptedAnswer": {"@type": "Answer", "text": "הסימנים הנפוצים הם הסתתרות, ירידה בתיאבון, הפסקת קפיצות, יציבה כפופה, הזנחת הטיפוח, עשיית צרכים מחוץ לארגז ורגישות למגע. בפנים רואים עיניים מצומצמות, אוזניים שטוחות ולוע מתוח. כל שינוי פתאומי בהתנהגות של חתול הוא סיבה לחשוד בכאב."}}, {"@type": "Question", "name": "האם חתול מגרגר כשכואב לו?", "acceptedAnswer": {"@type": "Answer", "text": "כן. גרגור לא תמיד מעיד על שמחה. חתולים מגרגרים גם כדי להרגיע את עצמם כשהם סובלים מכאב, לחץ או מחלה, ולכן גרגור לא שולל כאב."}}, {"@type": "Question", "name": "מה מותר לתת לחתול נגד כאבים?", "acceptedAnswer": {"@type": "Answer", "text": "שום תרופה של בני אדם. פרצטמול קטלני לחתולים גם במינון זעיר, ואיבופרופן ואספירין פוגעים בכליות ובקיבה. משככי כאבים לחתולים ניתנים רק במרשם וטרינרי ובמינון מותאם למשקל."}}, {"@type": "Question", "name": "מתי כאב אצל חתול הוא מצב חירום?", "acceptedAnswer": {"@type": "Answer", "text": "כשיש נשימה בפה פתוח, ישיבה ממושכת בארגז בלי שתן, שיתוק ברגליים האחוריות, בטן נפוחה וכואבת, יללות כאב או אחרי נפילה או תאונה. במקרים האלה פונים לווטרינר מיד, גם בלילה."}}]}</script>
 </head>
@@ -174,6 +179,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <li><a href="toxic-foods.html" data-he="מה אסור לחתולים לאכול" data-en="What cats must not eat">מה אסור לחתולים לאכול</a></li>
 </ul>
 <a class="cta" href="../index.html"><span data-he="בדיקת התסמינים של החתול שלי" data-en="Check My Cat's Symptoms">בדיקת התסמינים של החתול שלי</span><small data-he="סמנו את מה שראיתם וקבלו הערכה ראשונית עם AI" data-en="Select what you noticed and get an initial AI assessment">סמנו את מה שראיתם וקבלו הערכה ראשונית עם AI</small></a>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -183,6 +192,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="איך לדעת אם לחתול שלך כואב — סימני כאב בחתולים | CatMind AI";
 var TITLE_EN="How to Tell If Your Cat Is in Pain — Signs of Pain in Cats | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

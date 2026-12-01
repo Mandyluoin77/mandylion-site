@@ -95,7 +95,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 .faq p{color:#dff0f5}
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם ריח רע מהפה אצל חתול זה נורמלי?", "acceptedAnswer": {"@type": "Answer", "text": "ריח קל של אוכל מיד אחרי ארוחה הוא תקין. ריח חזק, קבוע או מסריח אינו תקין, וברוב המקרים הוא סימן למחלת חניכיים שכדאי לבדוק אצל וטרינר."}}, {"@type": "Question", "name": "איך מטפלים בריח רע מהפה של חתול?", "acceptedAnswer": {"@type": "Answer", "text": "מטפלים בסיבה ולא בריח. כשהבעיה היא אבנית ודלקת חניכיים, הטיפול המקובל הוא ניקוי שיניים אצל וטרינר בהרדמה, ולפעמים עקירת שיניים פגועות. אחרי זה שומרים על הפה בטיפול ביתי."}}, {"@type": "Question", "name": "אפשר לצחצח לחתול שיניים?", "acceptedAnswer": {"@type": "Answer", "text": "כן, וזו אחת הדרכים הטובות ביותר למנוע את הבעיה. משתמשים במברשת ובמשחה שמיועדות לחתולים בלבד, כי משחת שיניים של בני אדם לא מיועדת לבליעה ועלולה להזיק. מתחילים בהדרגה, ולא מצחצחים חניכיים שכבר דלוקות לפני טיפול."}}, {"@type": "Question", "name": "למה יש לגור חתולים ריח רע מהפה?", "acceptedAnswer": {"@type": "Answer", "text": "בערך בין גיל 3 ל־7 חודשים גורים מחליפים שיני חלב בשיניים קבועות, ובתקופה הזו ריח קל מהפה יכול להופיע. אם הריח חזק, יש דימום או שהגור מתקשה לאכול, כדאי לבדוק."}}, {"@type": "Question", "name": "ריח של אמוניה מהפה של החתול, מה זה אומר?", "acceptedAnswer": {"@type": "Answer", "text": "ריח שמזכיר שתן או אמוניה עלול להעיד על מחלת כליות. זה נפוץ יותר אצל חתולים מבוגרים, ולעיתים מגיע יחד עם שתייה מוגברת, ירידה במשקל או חוסר תיאבון. בדיקת דם אצל וטרינר יכולה לברר את זה."}}, {"@type": "Question", "name": "האם חטיפים לשיניים ותוספים עוזרים?", "acceptedAnswer": {"@type": "Answer", "text": "חלק מהמוצרים יכולים לעזור להפחית הצטברות רובד, ומוצרים עם חותם VOHC נבדקו בעניין הזה. הם תוספת טובה לטיפול ביתי, אבל לא מטפלים באבנית קיימת או בשן כואבת."}}]}</script>
 </head>
 <body>
@@ -159,6 +164,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <a class="card" href="weight-loss.html"><b data-he="ירידה במשקל" data-en="Weight Loss">ירידה במשקל</b><em data-he="ירידה שקטה שכדאי לבדוק" data-en="A quiet drop worth checking">ירידה שקטה שכדאי לבדוק</em></a>
 <a class="card" href="vomiting.html"><b data-he="הקאות" data-en="Vomiting">הקאות</b><em data-he="מתי הקאה היא סיבה לדאגה" data-en="When vomiting is a reason to worry">מתי הקאה היא סיבה לדאגה</em></a>
 </div>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -168,6 +177,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="ריח רע מהפה לחתול — סיבות, סוגי ריח ומה עושים | CatMind AI";
 var TITLE_EN="Bad Breath in Cats — Causes and Treatment | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

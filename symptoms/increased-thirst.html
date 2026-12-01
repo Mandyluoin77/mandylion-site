@@ -93,7 +93,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "חתול שותה הרבה מים — מה זה אומר", "acceptedAnswer": {"@type": "Answer", "text": "חתולים הם חיות מדבר במקורן, והם שותים מעט מאוד מטבעם — במיוחד כשהם אוכלים מזון רטוב. בדיוק בגלל זה עלייה בשתייה היא סימן שאסור להתעלם ממנו. חתול שמתחיל להתעכב ליד הקערה, לשתות מהברז או להתעניין בכוסות של בני הבית מאותת על שינוי אמיתי בגוף, גם אם הוא נראה מצוין."}}, {"@type": "Question", "name": "מתי צריך לפנות לווטרינר?", "acceptedAnswer": {"@type": "Answer", "text": "החתול גם משתין הרבה יותר, וארגז החול נרטב במהירות חריגה יש בנוסף ירידה במשקל הוא אוכל יותר מהרגיל ובכל זאת נראה רזה יש הקאות חוזרות או ריח חריג מהפה החתול מבוגר מגיל עשר"}}]}</script>
 </head>
 <body>
@@ -131,6 +136,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 </ul>
 <p data-he="בדיקת דם ושתן בסיסית מזהה כמעט את כל הסיבות לשתייה מוגברת. זה אחד המצבים שבהם אבחון מוקדם משנה באמת את איכות החיים ואת אורכם." data-en="Basic blood and urine tests identify almost all causes of increased drinking. This is one of those conditions where early diagnosis truly changes quality and length of life.">בדיקת דם ושתן בסיסית מזהה כמעט את כל הסיבות לשתייה מוגברת. זה אחד המצבים שבהם אבחון מוקדם משנה באמת את איכות החיים ואת אורכם.</p>
 <a class="cta" href="../index.html?symptom=increased-thirst"><span data-he="בדיקת התסמינים של החתול שלי" data-en="Check My Cat's Symptoms">בדיקת התסמינים של החתול שלי</span><small data-he="הכלי יסמן עבורכם את התסמין שתייה מוגברת" data-en="The tool will preselect the increased thirst symptom for you">הכלי יסמן עבורכם את התסמין שתייה מוגברת</small></a>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -140,6 +149,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="חתול שותה הרבה מים — סיבות ומתי לבדוק | CatMind AI";
 var TITLE_EN="Cat Drinking a Lot of Water — Causes and When to Check | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

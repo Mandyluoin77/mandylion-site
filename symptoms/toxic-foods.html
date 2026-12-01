@@ -95,7 +95,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 .faq p{color:#dff0f5}
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "מה אסור לחתולים לאכול?", "acceptedAnswer": {"@type": "Answer", "text": "הכי מסוכנים הם תרופות לבני אדם, ובמיוחד אקמול, וגם בצל, שום, כרישה ושוקולד. כדאי להרחיק גם ענבים וצימוקים, אלכוהול, קפה, בצק שמרים ועצמות מבושלות. ומחוץ למטבח, תכשירי פרעושים לכלבים ושמנים אתריים מסוכנים מאוד לחתולים."}}, {"@type": "Question", "name": "מותר לתת לחתול חלב?", "acceptedAnswer": {"@type": "Answer", "text": "רוב החתולים הבוגרים לא מעכלים היטב לקטוז, וחלב רגיל גורם להם לשלשול. אם רוצים לפנק, יש חלב מיוחד לחתולים בלי לקטוז. ומים תמיד עדיפים."}}, {"@type": "Question", "name": "חתול יכול לאכול טונה?", "acceptedAnswer": {"@type": "Answer", "text": "כמנה מזדמנת, טונה במים זה בסדר. כתפריט קבוע היא לא מאוזנת ויוצרת חסרים, וטונה בשמן מוסיפה הרבה שומן. עדיף מזון חתולים מלא, וטונה רק כפינוק."}}, {"@type": "Question", "name": "החתול אכל שוקולד, מה עושים?", "acceptedAnswer": {"@type": "Answer", "text": "מתקשרים לווטרינר ומספרים איזה שוקולד ובערך כמה. שוקולד מריר וקקאו מסוכנים הרבה יותר משוקולד חלב. לא גורמים להקאה בכוח, ולא מחכים לסימנים, כי הם יכולים להופיע רק אחרי כמה שעות."}}, {"@type": "Question", "name": "מותר לתת לחתול אקמול נגד כאבים?", "acceptedAnswer": {"@type": "Answer", "text": "בשום אופן לא. אקמול ופרצטמול רעילים מאוד לחתולים גם בכמות קטנה, וגם איבופרופן מסוכן. משככי כאבים לחתול נותנים רק לפי מרשם של וטרינר."}}, {"@type": "Question", "name": "אילו מאכלים של בני אדם בטוחים לחתולים?", "acceptedAnswer": {"@type": "Answer", "text": "בכמות קטנה ובתור פינוק: עוף או הודו מבושלים בלי עור, בלי עצמות ובלי תיבול, ביצה מבושלת היטב ודג מבושל בלי עצמות. הבסיס צריך להישאר מזון חתולים מלא."}}]}</script>
 </head>
 <body>
@@ -167,6 +172,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <a class="card" href="diarrhea.html"><b data-he="שלשול" data-en="Diarrhea">שלשול</b><em data-he="מתי שלשול דורש וטרינר" data-en="When diarrhea needs a vet">מתי שלשול דורש וטרינר</em></a>
 <a class="card" href="lethargy.html"><b data-he="עייפות קיצונית" data-en="Extreme Lethargy">עייפות קיצונית</b><em data-he="חתול אדיש שלא מגיב" data-en="A listless, unresponsive cat">חתול אדיש שלא מגיב</em></a>
 </div>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -176,6 +185,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="מה אסור לחתולים לאכול — רשימת מזונות רעילים | CatMind AI";
 var TITLE_EN="What Cats Must Not Eat — List of Toxic Foods | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

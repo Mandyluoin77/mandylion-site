@@ -93,7 +93,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "חתול מתקשה לנשום — מצב חירום שדורש פעולה מיידית", "acceptedAnswer": {"@type": "Answer", "text": "חתולים מסתירים מצוקה נשימתית עד הרגע האחרון. כשהסימנים כבר גלויים לעין, המצב לרוב מתקדם. חתול בריא נושם בשקט, עם בית חזה שכמעט לא זז, בקצב של עשרים עד שלושים נשימות בדקה במנוחה. כל חריגה משמעותית מכך מצדיקה נסיעה לווטרינר, לא המתנה."}}, {"@type": "Question", "name": "מתי צריך לפנות לווטרינר?", "acceptedAnswer": {"@type": "Answer", "text": "החתול נושם עם הפה פתוח — אצל חתול זה כמעט תמיד מצב חירום הבטן עובדת בכוח בכל נשימה הלשון או החניכיים כחלחלות, סגולות או חיוורות מאוד הוא יושב עם צוואר מושט קדימה ומסרב לשכב יש רעש, צפצוף או גרגור בנשימה"}}]}</script>
 </head>
 <body>
@@ -132,6 +137,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 </ul>
 <p data-he="קושי בנשימה הוא אחד המצבים הבודדים שבהם אין מקום לשקול ולהמתין. אם החתול נושם בפה פתוח — יוצאים לדרך עכשיו, ומתקשרים מהרכב." data-en="Breathing difficulty is one of the few situations where there's no room to weigh options and wait. If the cat is breathing with its mouth open — leave now, and call from the car.">קושי בנשימה הוא אחד המצבים הבודדים שבהם אין מקום לשקול ולהמתין. אם החתול נושם בפה פתוח — יוצאים לדרך עכשיו, ומתקשרים מהרכב.</p>
 <a class="cta" href="../index.html?symptom=breathing"><span data-he="בדיקת התסמינים של החתול שלי" data-en="Check My Cat's Symptoms">בדיקת התסמינים של החתול שלי</span><small data-he="הכלי יסמן עבורכם את התסמין קושי בנשימה" data-en="The tool will preselect the breathing difficulty symptom for you">הכלי יסמן עבורכם את התסמין קושי בנשימה</small></a>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר." data-en="The information on this page is general and intended only to help understand the situation. It does not replace an examination, diagnosis, or advice from a veterinarian.">המידע בדף זה כללי ונועד לסייע בהבנת המצב בלבד. הוא אינו מחליף בדיקה, אבחנה או ייעוץ של רופא וטרינר.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -141,6 +150,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="חתול מתקשה לנשום — סימנים ומה עושים מיד | CatMind AI";
 var TITLE_EN="Cat Struggling to Breathe — Signs and What to Do Immediately | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';

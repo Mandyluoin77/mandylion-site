@@ -93,7 +93,12 @@ li::before{content:""; position:absolute; inset-inline-start:4px; top:.72em; wid
 
 a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}</style>
+@media (max-width:520px){body{font-size:17px} .wrap{padding:20px 16px 60px} .triage-track{grid-template-columns:1fr; gap:6px}}.share{display:flex; gap:9px; margin:0 0 10px}
+.share button{flex:1; padding:11px 10px; border-radius:11px; border:none; cursor:pointer; font-family:'Assistant',sans-serif; font-weight:700; font-size:.95rem; color:#fff; transition:.2s}
+.share button:hover{filter:brightness(1.08); transform:translateY(-1px)}
+.share .wa{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share .mail{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2)}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "מדריכי תסמינים לחתולים", "description": "מדריכים קצרים לתסמינים נפוצים אצל חתולים, עם סימני האזהרה שמחייבים ווטרינר.", "url": "https://mandylion.co.il/symptoms/"}</script>
 </head>
 <body>
@@ -135,6 +140,10 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 </div>
 <p class="legend"><span><span class="dot u1"></span> <span data-he="לרוב מיידי" data-en="Usually immediate">לרוב מיידי</span></span><span><span class="dot u2"></span> <span data-he="לרוב תוך 24 שעות" data-en="Usually within 24 hours">לרוב תוך 24 שעות</span></span><span><span class="dot u3"></span> <span data-he="לרוב מעקב" data-en="Usually monitor">לרוב מעקב</span></span></p>
 <a class="cta" href="../index.html"><span data-he="מעבר לכלי האבחון" data-en="Go to the Diagnosis Tool">מעבר לכלי האבחון</span><small data-he="בחירת כמה תסמינים יחד וקבלת תמונה מלאה" data-en="Select several symptoms together for a full picture">בחירת כמה תסמינים יחד וקבלת תמונה מלאה</small></a>
+<div class="share">
+<button type="button" class="wa" onclick="sharePage('wa')"><span data-he="📲 שתף ב-WhatsApp" data-en="📲 Share on WhatsApp">📲 שתף ב-WhatsApp</span></button>
+<button type="button" class="mail" onclick="sharePage('mail')"><span data-he="📧 שלח במייל" data-en="📧 Send by email">📧 שלח במייל</span></button>
+</div>
 <p class="note" data-he="המידע באתר כללי ואינו מחליף ייעוץ וטרינרי מקצועי." data-en="The information on this site is general and does not replace professional veterinary advice.">המידע באתר כללי ואינו מחליף ייעוץ וטרינרי מקצועי.</p>
 <div class="foot">
 <a href="index.html" data-he="כל מדריכי התסמינים" data-en="All Symptom Guides">כל מדריכי התסמינים</a> &nbsp;·&nbsp; <a href="https://mandylion.co.il/" data-he="CatMind AI — כלי האבחון" data-en="CatMind AI — Diagnosis Tool">CatMind AI — כלי האבחון</a>
@@ -144,6 +153,15 @@ a:focus-visible,.card:focus-visible{outline:2px solid var(--cyan); outline-offse
 <script>
 var TITLE_HE="מדריכי תסמינים לחתולים — מתי לפנות לווטרינר | CatMind AI";
 var TITLE_EN="Cat Symptom Guides — When to See a Vet | CatMind AI";
+function sharePage(kind){
+  var c=document.querySelector('link[rel="canonical"]');
+  var url=c?c.href:location.href;
+  var h=document.querySelector('h1');
+  var title=(h?h.textContent:document.title)+' | CatMind AI';
+  var text=title+'\n'+url;
+  if(kind==='wa'){ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'); }
+  else { window.location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text); }
+}
 function setLang(l, skipSave){
   document.getElementById('htmlRoot').lang=l;
   document.getElementById('htmlRoot').dir=(l==='en')?'ltr':'rtl';
