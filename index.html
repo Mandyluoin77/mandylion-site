@@ -135,6 +135,7 @@ button#analyzeBtn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
 .disclaimer{padding:5px 10px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:8px;font-size:10px;color:#fde68a;text-align:center;}
 .links-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
 .link-btn{display:block;text-align:center;padding:5px;border-radius:8px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font-size:10.5px;border:1px solid rgba(255,255,255,.1);transition:.25s;}
+.share-site{grid-column:1/-1;cursor:pointer;font-family:inherit;font-weight:700;background:linear-gradient(135deg,#25d366,#128c7e);border-color:transparent;}
 .link-btn:hover{background:rgba(34,211,238,.15);border-color:var(--turquoise);}
 
 #shareRow{display:none;gap:5px;}
@@ -229,6 +230,7 @@ button#analyzeBtn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
     <a class="link-btn" id="lnkBreeds" href="https://www.whiskas.in/cat-breeds" target="_blank">🐱 Browse All Breeds</a>
     <a class="link-btn" id="lnkGuides" href="/symptoms/">📋 מדריכי תסמינים</a>
     <a class="link-btn" id="lnkContact" href="mailto:fadeinto77@gmail.com">✉️ צור קשר</a>
+    <button type="button" class="link-btn share-site" id="btnShareSite" onclick="shareSite()">📲 שתף את האתר ב-WhatsApp</button>
   </div>
 </div>
 
@@ -306,6 +308,7 @@ function setLang(l){
     h1Sub:['בדיקת תסמינים לחתול חולה','Symptom checker for sick cats'],
     lnkGuides:['📋 מדריכי תסמינים','📋 Symptom guides'],
     lnkContact:['✉️ צור קשר','✉️ Contact'],
+    btnShareSite:['📲 שתף את האתר ב-WhatsApp','📲 Share this site on WhatsApp'],
     lnkVet1:['🩺 ד"ר טלי שטיין','🩺 Dr. Tali Stein'],
     lnkVet2:['🩺 ד"ר תמר פלידל','🩺 Dr. Tamar Flidel'],
     lnkIcc:['🌍 International Cat Care','🌍 International Cat Care'],
@@ -511,6 +514,13 @@ function shareEmail(){
   const subject=encodeURIComponent('CatMind AI - תוצאת אבחון חתול');
   const body=encodeURIComponent(getShareText());
   window.open(`mailto:?subject=${subject}&body=${body}`,'_blank');
+}
+
+function shareSite(){
+  const text=lang==='he'
+    ? '🐱 CatMind AI — בדיקת תסמינים לחתול חולה, עם הערכה ראשונית ב-AI\nhttps://mandylion.co.il'
+    : '🐱 CatMind AI — symptom checker for sick cats, with an initial AI assessment\nhttps://mandylion.co.il';
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
 
 /* WALKING CAT */
