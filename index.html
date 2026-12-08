@@ -124,6 +124,15 @@ button#analyzeBtn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
 .result-scroll-wrapper{overflow-y:auto;background:rgba(0,0,0,.2);border-radius:14px;border:1px solid rgba(34,211,238,.1);min-height:0;}
 .result-scroll-wrapper::-webkit-scrollbar{width:4px;}
 .result-scroll-wrapper::-webkit-scrollbar-thumb{background:var(--turquoise);border-radius:10px;}
+/* מסכים נמוכים (לפטופ 14", זום מוגדל) — הכרטיס כולו נגלל כדי שהתשובה לא תיחתך */
+@media(min-width:769px) and (max-height:900px){
+  .card{display:flex;flex-direction:column;height:auto;max-height:96vh;overflow-y:auto;}
+  .card>*{flex-shrink:0;}
+  .top-section{max-height:none;overflow:visible;}
+  .result-scroll-wrapper{overflow:visible;}
+  .card::-webkit-scrollbar{width:4px;}
+  .card::-webkit-scrollbar-thumb{background:var(--turquoise);border-radius:10px;}
+}
 #resultContainer{padding:12px;font-size:13px;line-height:1.7;color:#e2e8f0;direction:rtl;text-align:right;}
 #resultContainer h2,#resultContainer h3{color:var(--turquoise);margin:8px 0 3px;}
 #resultContainer strong{color:#fff;}
@@ -439,6 +448,8 @@ async function executeAnalysis(){
 
   btn.disabled=true;document.getElementById('btnText').textContent=t.btnAnalyzing;
   urgencyEl.style.display='none';resultEl.innerHTML='';resultEl.classList.add('cursor');
+  // גלילה אוטומטית לאזור התשובה (חשוב במסכים נמוכים ובמובייל)
+  btn.scrollIntoView({behavior:'smooth',block:'start'});
 
   // אם יש סימפטום קריטי — הצג חירום מיד, לפני התשובה
   if(hasCritical) setUrgency(4);
